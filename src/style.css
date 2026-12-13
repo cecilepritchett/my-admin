@@ -1,3 +1,40 @@
+/* 拾卷 · 全局主题（与 C 端商城 public/mall/css/common.css 同一套设计变量） */
+/* html:root 提升优先级，确保覆盖 Element Plus 默认主题变量 */
+html:root {
+  /* C 端色彩 */
+  --ink: #212b26;
+  --paper: #f6f2ea;
+  --card: #fffdf9;
+  --brand: #2f5d50;
+  --brand-deep: #23302b;
+  --brand-soft: #e7efeb;
+  --accent: #b03a2e;
+  --gold: #b58a4b;
+  --line: #e6dfd2;
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --sans: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", -apple-system, "Segoe UI", sans-serif;
+
+  /* Element Plus 主题覆盖：主色 = 商城墨绿 */
+  --el-color-primary: #2f5d50;
+  --el-color-primary-light-3: #6d8e85;
+  --el-color-primary-light-5: #97aea8;
+  --el-color-primary-light-7: #c1cecb;
+  --el-color-primary-light-8: #d5dfdc;
+  --el-color-primary-light-9: #e7efeb;
+  --el-color-primary-dark-2: #264a40;
+
+  /* 危险色 = 商城朱红 */
+  --el-color-danger: #b03a2e;
+  --el-color-danger-light-3: #c8756d;
+  --el-color-danger-light-5: #d89d97;
+  --el-color-danger-light-7: #e7c4c0;
+  --el-color-danger-light-8: #efd8d5;
+  --el-color-danger-light-9: #f7e7e3;
+
+  --el-border-radius-base: 8px;
+  --el-font-family: var(--sans);
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -11,12 +48,18 @@ body,
 }
 
 body {
-  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
-  background: #f5f7fa;
-  color: #333;
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
   text-decoration: none;
   color: inherit;
+}
+
+::selection {
+  background: var(--brand);
+  color: #fff;
 }
