@@ -49,7 +49,7 @@ function openAdd() {
 }
 
 function openEdit(row) {
-  isEdit.value = false
+  isEdit.value = true
   Object.assign(form, row)
   dialogVisible.value = true
 }
@@ -79,6 +79,9 @@ function saveBook() {
 
 function removeBook(id) {
   books.value = books.value.filter((b) => b.id !== id)
+  // 删除后如果当前页已空，回退到最后一页
+  const maxPage = Math.max(1, Math.ceil(total.value / pageSize.value))
+  if (currentPage.value > maxPage) currentPage.value = maxPage
   ElMessage.success('删除成功')
 }
 </script>
