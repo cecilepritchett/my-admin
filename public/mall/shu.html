@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>拾卷 - 自渡</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/shucss.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <div id="navHeader" class="nav-header-box" data-flag="nav-common">
+        <div class="header-wrap">
+            <div class="index-link-box clearfix">
+                <div class="item-info">
+                    <a href="javascript:void(0)" class="info-link">
+                        <span class="info-text">首页</span>
+                    </a>
+                </div>
+                <div class="item-info">
+                    <a href="javascript:void(0)" class="info-link">
+                        <span class="info-text">书店区</span>
+                    </a>
+                </div>
+                <div class="item-info">
+                    <a href="javascript:void(0)" class="info-link">
+                        <span class="info-text">书摊区</span>
+                    </a>
+                </div>
+                <div class="item-info">
+                    <a href="javascript:void(0)" class="info-link">
+                        <span class="info-text">新书</span>
+                    </a>
+                </div>
+                <div class="item-info">
+                    <a href="javascript:void(0)" class="info-link">
+                        <span class="info-text">在线拍卖</span>
+                    </a>
+                </div>
+                <div class="item-info">
+                    <a href="javascript:void(0)" class="info-link">
+                        <span class="info-text">艺术品专场</span>
+                    </a>
+                </div>
+            </div>
+            <div class="user-info-box clearfix">
+                <!-- 新增返回首页按钮 -->
+                <div class="item-info">
+                    <a href="index.html" class="info-link return-home-btn">
+                        <span class="iconfont icon-home"></span>
+                        <span class="info-text">返回首页</span>
+                    </a>
+                </div>
+                
+                <div class="item-info login-win">
+                    <span id="nickName" class="info-normal">
+                        <span class="info-text">登录</span>
+                        <span class="info-text">/</span>
+                        <span class="info-text">注册</span>
+                    </span>
+                </div>
+                <div class="item-info message-win">
+                    <a href="javascript:void(0)" class="info-link msg-normal no-win">
+                        <span class="iconfont icon-xiaoxi un-read-style"></span>
+                        <span class="info-text un-read-style">未读消息 <span id="unReadNum" class="num"></span></span>
+                        <span class="info-text normal-style">消息</span>
+                    </a>
+                </div>
+                <div class="item-info">
+                    <a href="javascript:void(0)" class="info-link">
+                        <span class="iconfont icon-gouwuche1"></span>
+                        <span class="info-text">购物车 <span id="cartNum" class="num"></span></span>
+                    </a>
+                </div>
+                <div class="item-info">
+                    <a href="javascript:void(0)" class="info-link no-win">
+                        <span class="info-text">我的订单</span>
+                    </a>
+                </div>
+                <div class="item-info">
+                    <a href="javascript:void(0)" class="info-link">
+                        <span class="info-text">个人中心</span>
+                    </a>
+                </div>
+                <div class="item-info">
+                    <a href="javascript:void(0)" class="info-link">
+                        <span class="info-text">卖家中心</span>
+                    </a>
+                </div>
+                <div class="item-info">
+                    <a id="adminLink" class="info-link" target="_blank">
+                        <span class="info-text">管理后台</span>
+                    </a>
+                </div>
+                <div class="item-info">
+                    <span class="info-normal">
+                        <span class="info-text">客服</span>
+                        <span class="line-right-test">|</span>
+                    </span>
+                </div>
+                <div class="item-info area-win dest">
+                    <span class="info-normal">
+                        <span id="areaText" class="info-text">送至 本地</span>
+                    </span>
+                </div>
+                <div class="item-info" id="wzaBtnBox">
+                    <a class="info-link" href="javascript:void(0)"><span class="info-text">网站无障碍</span></a>
+                </div>
+                <div class="item-info mobile-win">
+                    <span class="info-normal">
+                        <a href="javascript:void(0)" class="info-link-test">
+                            <span class="info-text">手机拾卷</span>
+                        </a>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 顶部搜索栏 -->
+    <div class="header-search-box page" pagetype="page" fixedtop="off">
+        <div class="header-search-inner">
+            <div class="header-search">
+                <a href="javascript:void(0)" class="logo-text clearfix">
+                    <span class="logo-mark">拾卷</span>
+                </a>
+                <div class="search-box">
+                    <div class="clearfix">
+                        <form id="searchForm" class="search-con">
+                            <div class="search-type shop">
+                                <div class="item-type" type="shop">商品</div>
+                                <div class="item-type" type="pm">拍卖区</div>
+                                <div class="indicator"></div>
+                            </div>
+                            <div class="search-input-box">
+                                <div class="search-status-box">
+                                    <div class="cur-status">
+                                        <span class="text">在售</span>
+                                        <span class="icon-tab-down"></span>
+                                        <span class="icon-tab-up"></span>
+                                    </div>
+                                    <div class="status-other" status="1">
+                                        <div class="text">已售</div>
+                                    </div>
+                                </div>
+                                <input id="searchInput" type="text" name="searchWord" autocomplete="off" value="" placeholder="商品名称、作者、出版社、ISBN">
+                            </div>
+                            <div id="searchBtn" class="btn">搜索</div>
+                        </form> 
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 详情内容区域 -->
+    <div class="detail-wrap">
+        <h1 class="detail-title">自渡</h1>
+        <div class="clearfix">
+            <!-- 左侧：图书图片 -->
+            <div class="detail-con clearfix">
+                <div class="detail-con-left">
+                    <div class="detail-img">
+                        <a href="javascript:void(0)">
+                            <img id="mainInmg" src="img/shu.png" alt="自渡">
+                        </a>
+                    </div>
+                    <div class="bdsharebutton-box">
+                        <span>分享</span>
+                        <div class="bdsharebuttonbox bdshare-button-style0-16">
+                            <a href="javascript:void(0)" class="bds_weixin icon-weixin iconfont" title="分享到微信"></a>
+                            <a href="javascript:void(0)" class="bds_tsina icon-weibo iconfont" title="分享到新浪微博"></a>
+                            <a href="javascript:void(0)" class="bds_sqq icon-qq iconfont" title="分享到QQ好友"></a>
+                            <a href="javascript:void(0)" class="bds_douban icon-douban iconfont" title="分享到豆瓣网"></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 右侧：图书信息 -->
+                <div class="detail-con-right">
+                    <div class="clearfix detail-con-right-top">
+                        <div class="info-con-box info-con-box-left">
+                            <div class="item zuozhe">
+                                <span class="text-key gray6">作者: </span>
+                                <span class="text-value gray3">
+                                    <a href="javascript:void(0)">向源</a>
+                                </span>
+                            </div>
+                            <div class="item">
+                                <span class="text-key gray6">出版社: </span>
+                                <a href="javascript:void(0)"><span class="text-value">国际文化出版公司</span></a>
+                            </div>
+                            <div class="item">
+                                <span class="text-key gray6">出版时间: </span>
+                                <span class="text-value gray3">2025-10</span>
+                            </div>
+                            <div class="item">
+                                <span class="text-key gray6">版次: </span>
+                                <span class="text-value gray3">1</span>
+                            </div>
+                            <div class="item">
+                                <span class="text-key gray6">ISBN: </span>
+                                <span class="text-value gray3">9787512521711</span>
+                            </div>
+                            <div class="item">
+                                <span class="text-key gray6">定价: </span>
+                                <span class="text-value gray3">49.80</span>
+                            </div>
+                        </div>
+                        <div class="info-con-box">
+                            <div class="item">
+                                <span class="text-key gray6">装帧: </span>
+                                <span class="text-value gray3">其他</span>
+                            </div>
+                            <div class="item">
+                                <span class="text-key gray6">开本: </span>
+                                <span class="text-value gray3">16开</span>
+                            </div>
+                            <div class="item">
+                                <span class="text-key gray6">页数: </span>
+                                <span class="text-value gray3">104页</span>
+                            </div>
+                            <div class="item">
+                                <span class="text-key gray6">字数: </span>
+                                <span class="text-value gray3">64千字</span>
+                            </div>
+                            <div class="item">
+                                <span class="text-key gray6">分类: </span>
+                                <a href="javascript:void(0)"><span class="text-value">哲学心理学</span></a>
+                            </div>
+                            <div class="item">
+                                <span class="sale-qty">59人买过</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clearfix detail-con-right-bottom">
+                        <ul class="gray3 text">
+                            <li class="jianjie-top">自渡是写给大众的个人成长与内心救赎的心灵励志书。本书通过深入剖析了人们在面对挫折、痛苦、迷茫时的内心世界，展现了人们在困境中挣扎与奋起的过程，并给出了极具启发的思与方法。旨在告诉读者，每个人都是自己命运的主宰，只有依靠自己的力量，勇敢地面对生活的挑战，不断地自我觉醒与成长，才能在人生的海洋中乘风破浪，驶向属于自己的彼岸。无论你处于人生的高峰还是低谷，翻开这本书，都能从中获得心灵的慰藉与前行的动力。</li>
+                            <li class="jianjie">
+                                <h5>内容简介: </h5>
+                                <br>自渡是写给大众的个人成长与内心救赎的心灵励志书。本书通过深入剖析了人们在面对挫折、痛苦、迷茫时的内心世界，展现了人们在困境中挣扎与奋起的过程，并给出了极具启发的思与方法。旨在告诉读者，每个人都是自己命运的主宰，只有依靠自己的力量，勇敢地面对生活的挑战，不断地自我觉醒与成长，才能在人生的海洋中乘风破浪，驶向属于自己的彼岸。无论你处于人生的高峰还是低谷，翻开这本书，都能从中获得心灵的慰藉与前行的动力。
+                            </li>
+                        </ul>
+                        <a href="javascript:void(0)" class="read-more-btn"><span class="iconfont icon-xiangxiazhankai"></span> 查看详情</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 右侧：相关分类 -->
+            <div class="detail-other">
+                <div>
+                    <div class="detail-other-title">
+                        <span class="gray3">相关分类</span>
+                    </div>
+                    <div class="detail-other-con">
+                        <span><a href="javascript:void(0)">哲学理论</a></span>
+                        <span><a href="javascript:void(0)">世界哲学</a></span>
+                        <span><a href="javascript:void(0)">中国哲学</a></span>
+                        <span><a href="javascript:void(0)">思维科学</a></span>
+                        <span><a href="javascript:void(0)">逻辑学(论理学)</a></span>
+                        <span><a href="javascript:void(0)">伦理学(道德哲学)</a></span>
+                        <span><a href="javascript:void(0)">美学</a></span>
+                        <span><a href="javascript:void(0)">心理学</a></span>
+                        <span><a href="javascript:void(0)">励志与成功</a></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 商品列表 -->
+        <div class="detail-list">
+            <div class="detail-list-nav">
+                <ul class="clearfix">
+                    <li class="gray3 p_l20 fontBlod">70条</li>
+                    <li class="grayc toolbar-sep">|</li>
+                    <li><a href="javascript:void(0)" class="orange5">综合排序</a></li>
+                    <li><a href="javascript:void(0)">最新上架</a></li>
+                    <li><a href="javascript:void(0)">店铺</a></li>
+                    <li>
+                        <div id="priceOrder" class="price_order_box">
+                            <div class="price-text">
+                                <span class="gray6 name">价格</span>
+                                <span class="iconfont icon-xiala"></span>
+                                <span class="iconfont icon-shangshou"></span>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div id="qualityNav" class="quality-box">
+                            <div class="quality-text">
+                                <span class="gray6 name">品相</span>
+                                <span class="iconfont icon-xiala"></span>
+                                <span class="iconfont icon-shangshou"></span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="see_new_li">
+                        <a href="javascript:void(0)" class="new_color"><i><span class="iconfont icon-weixuanzhong icon-fangxuankuang iconChecked check-icon"></span>只看全新</i></a>
+                    </li>
+                    <li class="li">
+                        <a href="javascript:void(0)" class="new_color"><i><span class="iconfont icon-weixuanzhong icon-fangxuankuang iconChecked check-icon"></span>包邮</i></a>
+                    </li>
+                    <li class="li">
+                        <a href="javascript:void(0)" class="new_color"><i><span class="iconfont icon-weixuanzhong icon-fangxuankuang iconChecked check-icon"></span>满包邮</i></a>
+                    </li>
+                    <li class="quality_help">
+                        <a href="javascript:void(0)"><i class="icon_help"></i>不同品相有何区别</a>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- 商品列表 -->
+            <div id="detail-list-con">
+                <div class="detail-list-con">
+                    <!-- 商品项1 -->
+                    <ul class="itemList">
+                        <li class="clearfix item-list">
+                            <div class="list-con-img">
+                                <a class="img-box" href="javascript:void(0)">
+                                    <img src="img/shu.png" alt="自渡">
+                                </a>
+                            </div>
+                            <div class="list-con-title">
+                                <a href="javascript:void(0)" class="link">自渡</a>
+                                <span class="list-con-dis"></span>
+                            </div>
+                            <div class="list-con-edition gray3"><br></div>
+                            <div class="list-con-product gray3 orange5">全新</div>
+                            <div class="list-con-press">
+                                <div class="con-press-title gray6">
+                                    <a href="javascript:void(0)">书赢人定</a>
+                                    <span class="iconfont icon-jiaotanliuyan imNotice-message on-line"></span>
+                                </div>
+                                <div class="con-press-city gray9">山东省烟台市</div>
+                                <a href="javascript:void(0)" class="lv8">
+                                    <span class="i-xing"></span>
+                                </a>
+                                <div class="list-ship-rate">
+                                    <span>平均发货14小时</span>
+                                    <span class="ship-rate-bar"></span>
+                                    <span>成功完成率89.65%</span>
+                                </div>
+                            </div>
+                            <div class="list-con-moneys">
+                                <div>￥<span class="money-num">23.56</span></div>
+                                <div class="coupon-box">
+                                    <div class="coupon-left">券</div>
+                                    <div class="coupon-right">100减20</div>
+                                </div>
+                                <div class="list-con-money">
+                                    <p class="ship-fee"><span class="gray9">快递￥5.00</span></p>
+                                </div>
+                            </div>
+                            <div class="list-con-btn">
+                                <a href="javascript:void(0)" class="con-btn-buy">立即购买</a>
+                                <a href="javascript:void(0)" class="con-btn-cart">加入购物车</a>
+                                <span class="grayb tip">不属于本条目</span>
+                            </div>
+                        </li>
+                        
+                        <!-- 商品项2 -->
+                        <li class="clearfix item-list">
+                            <div class="list-con-img">
+                                <a class="img-box" href="javascript:void(0)">
+                                    <img src="img/shu.png" alt="自渡">
+                                </a>
+                            </div>
+                            <div class="list-con-title">
+                                <a href="javascript:void(0)" class="link">自渡</a>
+                                <span class="list-con-dis"></span>
+                            </div>
+                            <div class="list-con-edition gray3"><br></div>
+                            <div class="list-con-product gray3 orange5">全新</div>
+                            <div class="list-con-press">
+                                <div class="con-press-title gray6">
+                                    <a href="javascript:void(0)">尚贤文化郑州分店</a>
+                                    <span class="iconfont icon-jiaotanliuyan imNotice-message off-line"></span>
+                                </div>
+                                <div class="con-press-city gray9">河北省保定市</div>
+                                <a href="javascript:void(0)" class="lv8">
+                                    <span class="i-xing"></span>
+                                </a>
+                                <div class="list-ship-rate">
+                                    <span>平均发货29小时</span>
+                                    <span class="ship-rate-bar"></span>
+                                    <span>成功完成率88.92%</span>
+                                </div>
+                            </div>
+                            <div class="list-con-moneys">
+                                <div>￥<span class="money-num">9.20</span></div>
+                                <div class="coupon-box">
+                                    <div class="coupon-left">券</div>
+                                    <div class="coupon-right">100减20</div>
+                                </div>
+                                <div class="list-con-money">
+                                    <p class="ship-fee"><span class="gray9">快递￥4.30</span></p>
+                                </div>
+                            </div>
+                            <div class="list-con-btn">
+                                <a href="javascript:void(0)" class="con-btn-buy">立即购买</a>
+                                <a href="javascript:void(0)" class="con-btn-cart">加入购物车</a>
+                            </div>
+                        </li>
+                        
+                        <!-- 商品项3 -->
+                        <li class="clearfix item-list">
+                            <div class="list-con-img">
+                                <a class="img-box" href="javascript:void(0)">
+                                    <img src="img/shu.png" alt="自渡">
+                                </a>
+                            </div>
+                            <div class="list-con-title">
+                                <a href="javascript:void(0)" class="link">正版新书现货 自渡 9787512521711 向源主编</a>
+                                <span class="list-con-dis">以书名为准，可开发票，全新正版现货，放心购买，购书咨询18515909251朱老师</span>
+                            </div>
+                            <div class="list-con-edition gray3"><br></div>
+                            <div class="list-con-product gray3 orange5">全新</div>
+                            <div class="list-con-press">
+                                <div class="con-press-title gray6">
+                                    <a href="javascript:void(0)">启程文化书店</a>
+                                    <span class="iconfont icon-jiaotanliuyan imNotice-message on-line"></span>
+                                </div>
+                                <div class="con-press-city gray9">北京市丰台区</div>
+                                <a href="javascript:void(0)" class="lv8">
+                                    <span class="i-xing"></span>
+                                </a>
+                                <div class="list-ship-rate">
+                                    <span>平均发货16小时</span>
+                                    <span class="ship-rate-bar"></span>
+                                    <span>成功完成率95.3%</span>
+                                </div>
+                            </div>
+                            <div class="list-con-moneys">
+                                <div>￥<span class="money-num">21.12</span></div>
+                                <div class="coupon-box">
+                                    <div class="coupon-left">券</div>
+                                    <div class="coupon-right">100减20</div>
+                                </div>
+                                <div class="list-con-money">
+                                    <p class="ship-fee"><span class="gray9">快递￥5.00</span></p>
+                                </div>
+                            </div>
+                            <div class="list-con-btn">
+                                <a href="javascript:void(0)" class="con-btn-buy">立即购买</a>
+                                <a href="javascript:void(0)" class="con-btn-cart">加入购物车</a>
+                                <span class="grayb tip">不属于本条目</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- 分页 -->
+            <div class="pager">
+                <div id="pagerBox" class="pager-box clearfix">
+                    <a class="item-page active" href="javascript:void(0)">1</a>
+                    <a class="item-page" href="javascript:void(0)">2</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 相关图书推荐 -->
+        <div class="recommend-box">
+            <div class="recommend-title gray3">
+                <span>相关图书</span>
+                <i> / </i>
+                <a href="javascript:void(0)">更多</a>
+            </div>
+            <div class="recommend-list">
+                <span class="recommend-list-item">
+                    <a href="javascript:void(0)">
+                        <div class="recommend-list-pic">
+                            <img src="img/shu.png" alt="自渡">
+                        </div>
+                    </a>
+                    <a href="javascript:void(0)" class="recommend-list-title gallery-book-product-text gray3">自渡龙头股的道与术</a>
+                    <div class="recommend-list-title gray9">总龙头</div>
+                    <div class="gallery-book-product-price">
+                        <i><span class="rmb">￥</span>31.45</i>
+                        <span>起</span>
+                    </div>
+                </span>
+                
+                <span class="recommend-list-item">
+                    <a href="javascript:void(0)">
+                        <div class="recommend-list-pic">
+                            <img src="img/shu.png" alt="自渡">
+                        </div>
+                    </a>
+                    <a href="javascript:void(0)" class="recommend-list-title gallery-book-product-text gray3">自渡+做自己的光 墨多先生作品</a>
+                    <div class="recommend-list-title gray9">邱力非(墨多先生</div>
+                    <div class="gallery-book-product-price">
+                        <i><span class="rmb">￥</span>68.23</i>
+                        <span>起</span>
+                    </div>
+                </span>
+                
+                <span class="recommend-list-item">
+                    <a href="javascript:void(0)">
+                        <div class="recommend-list-pic">
+                            <img src="img/shu.png" alt="自渡">
+                        </div>
+                    </a>
+                    <a href="javascript:void(0)" class="recommend-list-title gallery-book-product-text gray3">自渡 我的躁郁十年</a>
+                    <div class="recommend-list-title gray9">卓安  著</div>
+                    <div class="gallery-book-product-price">
+                        <i><span class="rmb">￥</span>15.00</i>
+                        <span>起</span>
+                    </div>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 简单的交互功能
+        document.addEventListener('DOMContentLoaded', function() {
+            // 价格排序下拉
+            const priceOrder = document.getElementById('priceOrder');
+            if (priceOrder) {
+                priceOrder.addEventListener('click', function() {
+                    alert('价格排序功能（演示用）');
+                });
+            }
+            
+            // 品相筛选下拉
+            const qualityNav = document.getElementById('qualityNav');
+            if (qualityNav) {
+                qualityNav.addEventListener('click', function() {
+                    alert('品相筛选功能（演示用）');
+                });
+            }
+            
+            // 购买和加入购物车按钮
+            const buyButtons = document.querySelectorAll('.con-btn-buy');
+            buyButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    alert('立即购买功能（演示用）');
+                });
+            });
+            
+            const cartButtons = document.querySelectorAll('.con-btn-cart');
+            cartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    alert('加入购物车功能（演示用）');
+                });
+            });
+            
+            // 查看详情按钮
+            const readMoreBtn = document.querySelector('.read-more-btn');
+            if (readMoreBtn) {
+                readMoreBtn.addEventListener('click', function() {
+                    alert('查看详情功能（演示用）');
+                });
+            }
+            
+            // 分页按钮
+            const pageButtons = document.querySelectorAll('.item-page');
+            pageButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (!this.classList.contains('active')) {
+                        alert('切换到第' + (this.textContent || '未知') + '页（演示用）');
+                        pageButtons.forEach(btn => btn.classList.remove('active'));
+                        this.classList.add('active');
+                    }
+                });
+            });
+            
+            // 导航栏点击
+            const navLinks = document.querySelectorAll('.info-link, .info-normal');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.getAttribute('href') === 'javascript:void(0)') {
+                        e.preventDefault();
+                        const text = this.textContent.trim() || '链接';
+                        alert(text + '功能（演示用）');
+                    }
+                });
+            });
+            
+            // 搜索表单提交
+            const searchForm = document.getElementById('searchForm');
+            if (searchForm) {
+                searchForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const searchInput = document.getElementById('searchInput');
+                    if (searchInput && searchInput.value.trim()) {
+                        alert('搜索提交: ' + searchInput.value + '（演示用）');
+                    }
+                });
+            }
+        });
+    </script>
+    <script src="config.js"></script>
+    <script src="common.js"></script>
+</body>
+</html>

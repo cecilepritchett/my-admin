@@ -1,0 +1,641 @@
+/* =========================================================
+   拾卷书网 · 好书推荐页样式
+   ========================================================= */
+
+/* ---------- 顶部导航 ---------- */
+.top-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 24px;
+    flex-wrap: wrap;
+    padding: 8px max(16px, calc((100% - 1200px) / 2));
+    background: var(--brand-deep);
+    color: #c9d5cf;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2px;
+}
+
+.nav-links a {
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    color: #c9d5cf;
+    transition: .2s;
+}
+
+.nav-links a:hover {
+    background: rgba(255, 255, 255, .08);
+    color: #fff;
+}
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    font-size: 12px;
+    color: #c9d5cf;
+}
+
+.user-menu a {
+    color: #c9d5cf;
+    transition: color .2s;
+}
+
+.user-menu a:hover {
+    color: #fff;
+}
+
+/* ---------- 搜索栏 ---------- */
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 24px max(16px, calc((100% - 1200px) / 2));
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+}
+
+.logo {
+    flex: 0 0 auto;
+}
+
+.logo h1 {
+    padding-left: 16px;
+    border-left: 5px solid var(--accent);
+    font-family: var(--serif);
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: .1em;
+    color: var(--brand-deep);
+}
+
+.search-box {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    height: 46px;
+    padding: 0 20px;
+    border: 1.5px solid #ddd3c2;
+    border-radius: 999px;
+    outline: none;
+    background: #fff;
+    font-size: 14px;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.search-box input::placeholder {
+    color: #a9b1ab;
+}
+
+.search-box input:focus {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 4px rgba(47, 93, 80, .08);
+}
+
+.search-box button {
+    flex: 0 0 auto;
+    height: 46px;
+    padding: 0 30px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--brand);
+    color: #fff;
+    font-size: 14px;
+    letter-spacing: .12em;
+    transition: background .2s;
+}
+
+.search-box button:hover {
+    background: var(--brand-deep);
+}
+
+.adv-search {
+    flex: 0 0 auto;
+    font-size: 12px;
+    color: var(--muted);
+    border-bottom: 1px dashed transparent;
+    transition: .2s;
+}
+
+.adv-search:hover {
+    color: var(--brand);
+    border-bottom-color: var(--brand);
+}
+
+/* ---------- 主内容 ---------- */
+.main-content {
+    max-width: var(--maxw);
+    margin: 26px auto 0;
+    padding: 0 16px;
+    display: grid;
+    gap: 18px;
+}
+
+.page-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 20px 24px;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+}
+
+.page-header::after {
+    content: "";
+    position: absolute;
+    right: -40px;
+    top: -80px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(47, 93, 80, .09), rgba(47, 93, 80, 0) 68%);
+    pointer-events: none;
+}
+
+.page-header h2 {
+    position: relative;
+    padding-left: 18px;
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    color: var(--brand-deep);
+}
+
+.page-header h2::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 7px;
+    bottom: 7px;
+    width: 4px;
+    border-radius: 2px;
+    background: var(--accent);
+}
+
+.total-count {
+    position: relative;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #f2ede4;
+    font-size: 12px;
+    color: var(--ink-3);
+}
+
+/* ---------- 书籍列表 ---------- */
+.book-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.book-item {
+    position: relative;
+    display: flex;
+    gap: 18px;
+    padding: 18px;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s;
+}
+
+.book-item:hover {
+    transform: translateY(-3px);
+    border-color: #d9d0be;
+    box-shadow: var(--shadow-md);
+}
+
+/* 第一本做整行推荐，打破单调的两列 */
+.book-item:first-child {
+    grid-column: 1 / -1;
+    padding: 22px 24px;
+    background: linear-gradient(110deg, #fffdf9 55%, #f3eee3);
+}
+
+.book-item:first-child .book-info {
+    justify-content: center;
+}
+
+.book-item:first-child .price-info {
+    margin-top: 12px;
+}
+
+.book-item:first-child .book-img {
+    flex: 0 0 172px;
+}
+
+.book-item:first-child .book-img img {
+    width: 172px;
+    aspect-ratio: 3 / 4;
+}
+
+.book-item:first-child .book-info h3 {
+    font-size: 21px;
+    line-height: 1.45;
+}
+
+.book-item:first-child .author {
+    font-size: 13px;
+}
+
+.book-img {
+    flex: 0 0 112px;
+}
+
+.book-img img {
+    width: 112px;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 10px;
+    background: #f0eadf;
+    box-shadow: 0 10px 20px rgba(35, 48, 43, .14);
+    transition: transform .3s ease;
+}
+
+.book-item:hover .book-img img {
+    transform: translateY(-2px) rotate(-.5deg);
+}
+
+.book-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.book-info h3 {
+    margin-bottom: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.55;
+}
+
+.book-info h3 a {
+    color: var(--ink);
+    transition: color .2s;
+}
+
+.book-info h3 a:hover {
+    color: var(--brand);
+}
+
+.author {
+    margin-bottom: 12px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+.price-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin-top: auto;
+}
+
+.price {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.new-book,
+.old-book {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    color: #fff;
+}
+
+.new-book {
+    background: var(--accent);
+}
+
+.old-book {
+    background: #8a948d;
+}
+
+.price-value {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.store-count {
+    font-size: 11.5px;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+/* ---------- 分页 ---------- */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 6px 0 34px;
+    padding: 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+}
+
+.page-link,
+.next-page {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    font-size: 13px;
+    color: var(--ink-3);
+    transition: .2s;
+}
+
+.page-link:hover,
+.next-page:hover {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+    color: var(--brand);
+}
+
+.page-link.active {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: #fff;
+}
+
+.pagination > span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.go-to-page {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 10px;
+    font-size: 12px;
+    color: var(--ink-3);
+}
+
+.go-to-page input {
+    width: 52px;
+    height: 32px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    text-align: center;
+}
+
+.go-to-page input:focus {
+    outline: none;
+    border-color: var(--brand);
+}
+
+.go-to-page button {
+    height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    font-size: 12px;
+    color: var(--ink-3);
+    transition: .2s;
+}
+
+.go-to-page button:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+}
+
+/* ---------- 页脚 ---------- */
+.footer {
+    margin-top: 0;
+    padding: 30px 16px;
+    background: var(--brand-deep);
+    color: #cfd8d3;
+    text-align: center;
+}
+
+.copyright {
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #aebdb5;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.footer-links a {
+    font-size: 12px;
+    color: #cfd8d3;
+    transition: color .2s;
+}
+
+.footer-links a:hover {
+    color: #fff;
+}
+
+/* ---------- 返回首页浮动按钮 ---------- */
+.back-to-home {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 90;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--brand);
+    color: #fff;
+    font-size: 13px;
+    box-shadow: 0 12px 26px rgba(35, 48, 43, .28);
+    transition: .25s;
+}
+
+.back-to-home::before {
+    content: "←";
+    font-size: 15px;
+}
+
+.back-to-home:hover {
+    background: var(--brand-deep);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 900px) {
+    .search-bar {
+        gap: 24px;
+    }
+
+    .logo h1 {
+        font-size: 34px;
+    }
+}
+
+@media (max-width: 820px) {
+    .book-list {
+        grid-template-columns: 1fr;
+    }
+
+    .book-item:first-child {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 680px) {
+    .top-nav {
+        justify-content: flex-start;
+        gap: 4px;
+    }
+
+    .nav-links,
+    .user-menu {
+        flex: 1 0 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar,
+    .user-menu::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav-links a,
+    .user-menu a,
+    .user-menu > span {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+    .nav-links {
+        justify-content: flex-start;
+    }
+
+    .search-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .logo {
+        text-align: center;
+    }
+
+    .logo h1 {
+        display: inline-block;
+    }
+
+    .search-box {
+        flex-wrap: wrap;
+    }
+
+    .search-box input {
+        flex-basis: 100%;
+    }
+
+    .book-item:first-child {
+        padding: 16px;
+        background: var(--card);
+    }
+
+    .book-item:first-child .book-img {
+        flex-basis: 132px;
+    }
+
+    .book-item:first-child .book-img img {
+        width: 132px;
+    }
+
+    .book-item:first-child .book-info h3 {
+        font-size: 17px;
+    }
+
+    .go-to-page {
+        margin-left: 0;
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .book-item {
+        gap: 14px;
+        padding: 14px;
+    }
+
+    .book-img {
+        flex-basis: 96px;
+    }
+
+    .book-img img {
+        width: 96px;
+    }
+
+    .book-item:first-child .book-img {
+        flex-basis: 96px;
+    }
+
+    .book-item:first-child .book-img img {
+        width: 96px;
+    }
+
+    .book-item:first-child .book-info h3 {
+        font-size: 15px;
+    }
+
+    .book-item:first-child .price-info {
+        margin-top: 8px;
+    }
+
+    .price-info {
+        gap: 6px 14px;
+    }
+
+    .back-to-home {
+        right: 14px;
+        bottom: 14px;
+        padding: 8px 14px;
+    }
+}

@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>拾卷书网</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/indexcss.css">
+</head>
+
+<body>
+    <!-- 顶部横幅 -->
+    <div class="content-box">
+        <!--顶部通栏开始-->
+        <div id="navHeader" class="nav-header-box">
+            <div class="header-wrap">
+                <div class="slogan-box">
+                    <span class="text">半卷湘帘半掩门</span>
+                    <span>碾冰为土玉为盆</span>
+                </div>
+                <div class="user-info-box clearfix">
+                    <div class="item-info login-win"></div>
+                        <span id="nickName" class="info-normal">
+                            <a href="login.html" class="info-text">登录</a>
+                            <span class="info-text">/</span>
+                            <a href="login.html" class="info-text">注册</a>
+                        </span>
+                        <div id="loginWin" class="info-win"></div>
+                    </div>
+                    <div class="item-info message-win">
+                        <a id="msgNum" class="info-link msg-normal">
+                            <span class="iconfont icon-xiaoxi un-read-style"></span>
+                            <span class="info-text normal-style">消息</span>
+                        </a>
+                    </div>
+                    <div class="item-info">
+                        <a id="cartLink" class="info-link">
+                            <span class="iconfont icon-gouwuche1"></span>
+                            <span class="info-text">
+                                购物车 <span id="cartNum" class="num"></span>
+                            </span>
+                        </a>
+                        <div id="cartListWin" class="info-win">
+                            <div class="load-box"></div>
+                        </div>
+                    </div>
+                    <div class="item-info">
+                        <a class="info-link">
+                            <span class="info-text">我的订单</span>
+                        </a>
+                    </div>
+                    <div class="item-info">
+                        <a class="info-link">
+                            <span class="info-text">个人中心</span>
+                        </a>
+                    </div>
+                    <div class="item-info">
+                        <a class="info-link">
+                            <span class="info-text">卖家中心</span>
+                        </a>
+                        <div id="sellerWin" class="info-win"></div>
+                    </div>
+                    <div class="item-info">
+                        <a id="adminLink" class="info-link" target="_blank">
+                            <span class="info-text">管理后台</span>
+                        </a>
+                    </div>
+                    <div class="item-info">
+                        <span class="info-normal">
+                            <span class="info-text">客服</span>
+                        </span>
+                        <span class="line-right-test">|</span>
+                    </div>
+                    <div class="item-info">
+                        <a class="info-link">
+                            <span class="info-text">送至 本地</span>
+                        </a>
+                    </div>
+                    <div class="item-info">
+                        <a class="info-link">
+                            <span class="info-text">网站无障碍</span>
+                        </a>
+                    </div>
+                    <div class="item-info mobile-win">
+                        <span class="info-normal">
+                            <a class="info-link">
+                                <span class="info-text">手机拾卷</span>
+                            </a>
+                        </span>
+                        <div id="codeWim" class="info-win"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 网站头部 -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <!-- 网站logo和标题 -->
+                <div class="logo-section">
+                    <h1 class="site-title">拾卷</h1>
+                </div>
+
+                <!-- 搜索框区域 -->
+                <div class="search-section">
+                    <div class="search-box-container">
+                        <div class="search-box">
+                            <input type="text" placeholder="商品名称、作者、出版社、ISBN">
+                            <button class="search-btn">搜索</button>
+                        </div>
+                        <!-- 高级搜索文字 -->
+                        <div class="advanced-search">
+                            <a href="#" class="advanced-search-link">
+                                <span>高级搜索</span>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- 快速链接区域移动到搜索框下面 -->
+                    <div class="quick-links-section">
+                        <a href="#" class="quick-link">红楼梦</a>
+                        <a href="#" class="quick-link">水浒传</a>
+                        <a href="#" class="quick-link">三国演义</a>
+                        <a href="#" class="quick-link">西游记</a>
+                        <a href="#" class="quick-link">镜花缘</a>
+                        <a href="#" class="quick-link">海底两万里</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 导航菜单 -->
+    <div class="head">
+        <div class="clearfix nav_box">
+            <ul class="pull-left left_part">
+                <li>
+                    <a class="active" href="index.html">
+                        <div class="">首页</div>
+                        <span class="header_line"></span>
+                    </a>
+                </li>
+                <li>
+                    <a class="" href="jindian.html">
+                        <div class="">好书推荐</div>
+                        <span class="header_line"></span>
+                    </a>
+                </li>
+                <li>
+                    <a class="" href="login.html">
+                        <div class="">登录</div>
+                        <span class="header_line"></span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://spontaneous-ganache-3c3941.netlify.app" class="info-text" target="_blank">商家后台</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 左侧分类栏 -->
+    <div class="bg_f7">
+        <div class="content clearfix">
+            <div class="content-left f_left">
+                <!-- 分类开始 -->
+                <div class="cagetory-box">
+                    <div class="list-group">
+                        <div class="list-group-item item-header" init-detail='wait'>
+                            <a href="javascript:;" class="title pull-left">图书</a>
+                            <a href="#" class="label pull-right" target="_blank">最新上书</a>
+                        </div>
+                        <a href="#" class="cat-row" target="_blank">
+                            <span class="cat-name">古典</span>
+                            <span class="cat-eg">红楼梦</span>
+                        </a>
+                        <a href="#" class="cat-row" target="_blank">
+                            <span class="cat-name">科幻</span>
+                            <span class="cat-eg">三体</span>
+                        </a>
+                        <a href="#" class="cat-row" target="_blank">
+                            <span class="cat-name">武侠</span>
+                            <span class="cat-eg">射雕英雄传</span>
+                        </a>
+                        <a href="#" class="cat-row" target="_blank">
+                            <span class="cat-name">言情</span>
+                            <span class="cat-eg">倾城之恋</span>
+                        </a>
+                        <a href="#" class="cat-row" target="_blank">
+                            <span class="cat-name">历史</span>
+                            <span class="cat-eg">万历十五年</span>
+                        </a>
+                        <a href="#" class="cat-row" target="_blank">
+                            <span class="cat-name">传记</span>
+                            <span class="cat-eg">苏东坡传</span>
+                        </a>
+                        <a href="#" class="cat-row" target="_blank">
+                            <span class="cat-name">诗词</span>
+                            <span class="cat-eg">唐诗三百首</span>
+                        </a>
+                        <a href="#" class="cat-row" target="_blank">
+                            <span class="cat-name">哲学</span>
+                            <span class="cat-eg">理想国</span>
+                        </a>
+                        <a href="#" class="cat-row" target="_blank">
+                            <span class="cat-name">心理</span>
+                            <span class="cat-eg">自渡</span>
+                        </a>
+                        <a href="#" class="cat-row" target="_blank">
+                            <span class="cat-name">经济</span>
+                            <span class="cat-eg">国富论</span>
+                        </a>
+                        <a href="#" class="cat-row" target="_blank">
+                            <span class="cat-name">社科</span>
+                            <span class="cat-eg">乡土中国</span>
+                        </a>
+                        <a href="#" class="cat-row" target="_blank">
+                            <span class="cat-name">悬疑</span>
+                            <span class="cat-eg">白夜行</span>
+                        </a>
+                        <a href="#" class="cat-row" target="_blank">
+                            <span class="cat-name">科普</span>
+                            <span class="cat-eg">时间简史</span>
+                        </a>
+                        <a href="#" class="cat-row" target="_blank">
+                            <span class="cat-name">技术</span>
+                            <span class="cat-eg">代码大全</span>
+                        </a>
+                        <a href="#" class="cat-row" target="_blank">
+                            <span class="cat-name">童书</span>
+                            <span class="cat-eg">小王子</span>
+                        </a>
+                        <a href="#" class="cat-row" target="_blank">
+                            <span class="cat-name">艺术</span>
+                            <span class="cat-eg">艺术的故事</span>
+                        </a>
+                        <a href="#" class="cat-row" target="_blank">
+                            <span class="cat-name">军事</span>
+                            <span class="cat-eg">孙子兵法</span>
+                        </a>
+                        <a href="#" class="cat-row" target="_blank">
+                            <span class="cat-name">法律</span>
+                            <span class="cat-eg">民法典</span>
+                        </a>
+                        <a href="#" class="cat-row" target="_blank">
+                            <span class="cat-name">教育</span>
+                            <span class="cat-eg">爱的教育</span>
+                        </a>
+                        <a href="#" class="cat-row" target="_blank">
+                            <span class="cat-name">医学</span>
+                            <span class="cat-eg">本草纲目</span>
+                        </a>
+                        <a href="#" class="cat-row" target="_blank">
+                            <span class="cat-name">外语</span>
+                            <span class="cat-eg">新概念英语</span>
+                        </a>
+                        <a href="#" class="cat-row" target="_blank">
+                            <span class="cat-name">美食</span>
+                            <span class="cat-eg">随园食单</span>
+                        </a>
+                        <a href="#" class="cat-row" target="_blank">
+                            <span class="cat-name">旅行</span>
+                            <span class="cat-eg">徐霞客游记</span>
+                        </a>
+                        <a href="#" class="cat-row" target="_blank">
+                            <span class="cat-name">摄影</span>
+                            <span class="cat-eg">论摄影</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 本周热销榜 -->
+                <div class="hot-box">
+                    <div class="hot-title">本周热销榜</div>
+                    <ul class="hot-list">
+                        <li class="hot-item">
+                            <span class="hot-rank">1</span>
+                            <a href="shu.html" class="hot-name">自渡</a>
+                            <span class="hot-price">¥28.19</span>
+                        </li>
+                        <li class="hot-item">
+                            <span class="hot-rank">2</span>
+                            <a href="#" class="hot-name">三体</a>
+                            <span class="hot-price">¥23.00</span>
+                        </li>
+                        <li class="hot-item">
+                            <span class="hot-rank">3</span>
+                            <a href="#" class="hot-name">万历十五年</a>
+                            <span class="hot-price">¥19.80</span>
+                        </li>
+                        <li class="hot-item">
+                            <span class="hot-rank">4</span>
+                            <a href="#" class="hot-name">乡土中国</a>
+                            <span class="hot-price">¥15.60</span>
+                        </li>
+                        <li class="hot-item">
+                            <span class="hot-rank">5</span>
+                            <a href="#" class="hot-name">小王子</a>
+                            <span class="hot-price">¥12.90</span>
+                        </li>
+                        <li class="hot-item">
+                            <span class="hot-rank">6</span>
+                            <a href="#" class="hot-name">人类简史</a>
+                            <span class="hot-price">¥26.80</span>
+                        </li>
+                        <li class="hot-item">
+                            <span class="hot-rank">7</span>
+                            <a href="#" class="hot-name">活着</a>
+                            <span class="hot-price">¥14.50</span>
+                        </li>
+                    </ul>
+                </div>
+                <!-- 分类结束 -->
+
+            </div>
+
+            <!-- 右侧内容区 -->
+            <div class="content-right f_right">
+                <!-- banner开始 -->
+                <div id="banner-box" class="sj-banner">
+                    <div class="sj-slides">
+                        <img class="sj-slide active" src="img/banner1.png" alt="拾卷好书推荐" />
+                        <img class="sj-slide" src="img/banner2.png" alt="拾卷古籍专场" />
+                        <img class="sj-slide" src="img/banner3.png" alt="拾卷新书上架" />
+                    </div>
+                    <div class="sj-dots">
+                        <span class="sj-dot active" data-i="0"></span>
+                        <span class="sj-dot" data-i="1"></span>
+                        <span class="sj-dot" data-i="2"></span>
+                    </div>
+                </div>
+
+                <!-- 好书推荐 -->
+                <div class="p_l10">
+                    <div class="gallery-book-list track-pageflow" maxnum="3" maxname="好书推荐">
+                        <p class="gallery-book-title">
+                            <a href="jindian.html" class="gallery-book-link">
+                                <span>好书推荐</span>
+                            </a>
+                            <i>/ </i>
+                            <a class="more_btn" href="#" target="_blank">更多</a>
+                        </p>
+                        <ul class="layer-content gallery-book-product clearfix">
+                            <li class="layer-slide gallery-book-slide" name="自渡">
+                                <div>
+                                    <a href="shu.html" class="gallery-book-link">
+                                        <span class="gallery-book-list-img">
+                                            <img src="img/shu.png" alt="自渡">
+                                        </span>
+                                        <div class="gallery-book-product-text">自渡</div>
+                                        <div class="gallery-book-author">向源</div>
+                                        <div class="gallery-book-product-price">
+                                            <div>
+                                                <i>￥4.60</i>
+                                                <span>起</span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </li>
+                            <li class="layer-slide gallery-book-slide" name="技术中的身体">
+                                <div>
+                                    <span class="gallery-book-list-img">
+                                        <img src="img/covers/c06.png" alt="技术中的身体">
+                                    </span>
+                                    <div class="gallery-book-product-text">技术中的身体</div>
+                                    <div class="gallery-book-author">[美]唐·伊德</div>
+                                    <div class="gallery-book-product-price">
+                                        <div>
+                                            <i>￥5.00</i>
+                                            <span>起</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="layer-slide gallery-book-slide" name="燃烧的蜂鸟3 时空追凶1990">
+                                <div>
+                                    <span class="gallery-book-list-img">
+                                        <img src="img/covers/c11.png" alt="燃烧的蜂鸟3 时空追凶1990">
+                                    </span>
+                                    <div class="gallery-book-product-text">燃烧的蜂鸟3 时空追凶1990</div>
+                                    <div class="gallery-book-author">法医秦明 著</div>
+                                    <div class="gallery-book-product-price">
+                                        <div>
+                                            <i>￥16.50</i>
+                                            <span>起</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="layer-slide gallery-book-slide" name="痛苦是条虫">
+                                <div>
+                                    <span class="gallery-book-list-img">
+                                        <img src="img/covers/c12.png" alt="痛苦是条虫">
+                                    </span>
+                                    <div class="gallery-book-product-text">痛苦是条虫</div>
+                                    <div class="gallery-book-author">麦家</div>
+                                    <div class="gallery-book-product-price">
+                                        <div>
+                                            <i>￥6.00</i>
+                                            <span>起</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="layer-slide gallery-book-slide" name="创业十八年">
+                                <div>
+                                    <span class="gallery-book-list-img">
+                                        <img src="img/covers/c00.png" alt="创业十八年">
+                                    </span>
+                                    <div class="gallery-book-product-text">创业十八年</div>
+                                    <div class="gallery-book-author">风中的厂长</div>
+                                    <div class="gallery-book-product-price">
+                                        <div>
+                                            <i>￥21.40</i>
+                                            <span>起</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="layer-slide gallery-book-slide" name="知人之明 曾国藩的用人智慧">
+                                <div>
+                                    <span class="gallery-book-list-img">
+                                        <img src="img/covers/c13.png" alt="知人之明 曾国藩的用人智慧">
+                                    </span>
+                                    <div class="gallery-book-product-text">知人之明 曾国藩的用人智慧</div>
+                                    <div class="gallery-book-author">林乾</div>
+                                    <div class="gallery-book-product-price">
+                                        <div>
+                                            <i>￥26.00</i>
+                                            <span>起</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="layer-slide gallery-book-slide" name="草莽的崛起">
+                                <div>
+                                    <span class="gallery-book-list-img">
+                                        <img src="img/covers/c15.png" alt="草莽的崛起">
+                                    </span>
+                                    <div class="gallery-book-product-text">草莽的崛起</div>
+                                    <div class="gallery-book-author">戈旭 著</div>
+                                    <div class="gallery-book-product-price">
+                                        <div>
+                                            <i>￥3.00</i>
+                                            <span>起</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="layer-slide gallery-book-slide" name="暖石斋随笔">
+                                <div>
+                                    <span class="gallery-book-list-img">
+                                        <img src="img/covers/c09.png" alt="暖石斋随笔">
+                                    </span>
+                                    <div class="gallery-book-product-text">暖石斋随笔</div>
+                                    <div class="gallery-book-author">冯传友</div>
+                                    <div class="gallery-book-product-price">
+                                        <div>
+                                            <i>￥9.30</i>
+                                            <span>起</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="layer-slide gallery-book-slide" name="薛兆丰漫画经济学 原来经济学漫画这么有趣">
+                                <div>
+                                    <span class="gallery-book-list-img">
+                                        <img src="img/covers/c16.png" alt="薛兆丰漫画经济学 原来经济学漫画这么有趣">
+                                    </span>
+                                    <div class="gallery-book-product-text">薛兆丰漫画经济学 原来经济学漫画这么有趣</div>
+                                    <div class="gallery-book-author">薛兆丰</div>
+                                    <div class="gallery-book-product-price">
+                                        <div>
+                                            <i>￥15.00</i>
+                                            <span>起</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="layer-slide gallery-book-slide" name="敬天格物：西周虢国玉器精品展">
+                                <div>
+                                    <span class="gallery-book-list-img">
+                                        <img src="img/covers/c07.png" alt="敬天格物：西周虢国玉器精品展">
+                                    </span>
+                                    <div class="gallery-book-product-text">敬天格物：西周虢国玉器精品展</div>
+                                    <div class="gallery-book-author">杭州市萧山跨湖桥遗址博物馆三门峡市虢国博物馆 编</div>
+                                    <div class="gallery-book-product-price">
+                                        <div>
+                                            <i>￥228.00</i>
+                                            <span>起</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="layer-slide gallery-book-slide" name="大唐孤勇者：韩愈传">
+                                <div>
+                                    <span class="gallery-book-list-img">
+                                        <img src="img/covers/c03.png" alt="大唐孤勇者：韩愈传">
+                                    </span>
+                                    <div class="gallery-book-product-text">大唐孤勇者：韩愈传</div>
+                                    <div class="gallery-book-author">谷曙光</div>
+                                    <div class="gallery-book-product-price">
+                                        <div>
+                                            <i>￥21.20</i>
+                                            <span>起</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="layer-slide gallery-book-slide" name="古代中国的传说与崇祀">
+                                <div>
+                                    <span class="gallery-book-list-img">
+                                        <img src="img/covers/c01.png" alt="古代中国的传说与崇祀">
+                                    </span>
+                                    <div class="gallery-book-product-text">古代中国的传说与崇祀</div>
+                                    <div class="gallery-book-author">[瑞典]高本汉 著</div>
+                                    <div class="gallery-book-product-price">
+                                        <div>
+                                            <i>￥28.19</i>
+                                            <span>起</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+
+
+
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-box">
+        <div class="footer-wrap clearfix">
+            <div class="copyright-info-box">© 2026 拾卷 · 个人学习项目</div>
+            <div class="link-box">
+                <a class="item" href="index.html">首页</a>
+                <a class="item" href="jindian.html">好书推荐</a>
+                <a class="item" href="login.html">登录</a>
+            </div>
+        </div>
+    </div>
+    <script>
+        (function () {
+            var box = document.getElementById('banner-box');
+            if (!box) return;
+            var slides = Array.prototype.slice.call(box.querySelectorAll('.sj-slide'));
+            var dots = Array.prototype.slice.call(box.querySelectorAll('.sj-dot'));
+            var i = 0;
+            var timer = null;
+
+            function show(n) {
+                i = n;
+                slides.forEach(function (s, k) { s.classList.toggle('active', k === n); });
+                dots.forEach(function (d, k) { d.classList.toggle('active', k === n); });
+            }
+            function next() { show((i + 1) % slides.length); }
+            function start() { stop(); timer = setInterval(next, 3000); }
+            function stop() { if (timer) { clearInterval(timer); timer = null; } }
+
+            dots.forEach(function (d, k) {
+                d.addEventListener('click', function () { show(k); start(); });
+            });
+            box.addEventListener('mouseenter', stop);
+            box.addEventListener('mouseleave', start);
+
+            show(0);
+            start();
+        })();
+    </script>
+    <script src="config.js"></script>
+    <script src="common.js"></script>
+</body>
+
+</html>

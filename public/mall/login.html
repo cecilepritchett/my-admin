@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>拾卷 - 登录</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/logincss.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 返回首页按钮 -->
+        <a href="index.html" class="home-button">返回首页</a>
+        
+        <!-- 标题 -->
+        <div class="header">
+            <h1>拾卷旧書网</h1>
+        </div>
+        
+        <!-- 登录区域 -->
+        <div class="login-section">
+            <h2>登录</h2>
+            
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">用户名/手机号/邮箱</label>
+                    <input type="text" 
+                           class="form-input" 
+                           placeholder="请输入用户名、手机号或邮箱" 
+                           id="username"
+                           required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">密码</label>
+                    <input type="password" 
+                           class="form-input" 
+                           placeholder="请输入密码" 
+                           id="password"
+                           required>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="remember">
+                    <label for="remember">下次自动登录</label>
+                </div>
+                
+                <button type="submit" class="submit-button">
+                    登录
+                </button>
+            </form>
+        </div>
+        
+        <!-- 分隔线 -->
+        <div class="divider"></div>
+        
+        <!-- 导航链接 -->
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">返回首页</a>
+        </div>
+        
+        <!-- 页脚 -->
+        <div class="footer">
+            <p>© 2026 拾卷 · 个人学习项目</p>
+        </div>
+    </div>
+
+    <script>
+        // 简单的表单验证
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            
+            if (!username) {
+                alert('请输入用户名、手机号或邮箱');
+                return;
+            }
+            
+            if (!password) {
+                alert('请输入密码');
+                return;
+            }
+            
+            // 演示登录：无真实后端，将昵称存入 localStorage 作为登录态
+            localStorage.setItem('sj_user', JSON.stringify({ nickname: username }));
+
+            // 登录成功后跳转到首页
+            window.location.href = 'index.html';
+        });
+        
+        // 为所有链接添加点击确认（可选）
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.textContent.includes('返回首页')) {
+                    if (!confirm('确定要返回首页吗？未保存的登录信息将会丢失。')) {
+                        e.preventDefault();
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
