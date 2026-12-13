@@ -1,7 +1,8 @@
 import axios from 'axios'
 
+// 同域接口：开发/生产均请求本站资源（mock 数据为 public/mock 下的静态 JSON）
 const request = axios.create({
-  baseURL: 'https://jsonplaceholder.typicode.com',
+  baseURL: '',
   timeout: 5000,
 })
 

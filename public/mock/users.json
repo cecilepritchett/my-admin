@@ -1,0 +1,17 @@
+{
+  "code": 0,
+  "msg": "ok",
+  "data": {
+    "total": 8,
+    "list": [
+      { "id": 1, "nickname": "拾卷小书友", "phone": "13812345678", "email": "shijuan_reader@qq.com", "role": "buyer", "registeredAt": "2026-03-12" },
+      { "id": 2, "nickname": "故纸堆主人", "phone": "13711223344", "email": "guzhidui@qq.com", "role": "seller", "registeredAt": "2026-04-02" },
+      { "id": 3, "nickname": "南山读客", "phone": "18675551234", "email": "nanshan_duke@163.com", "role": "buyer", "registeredAt": "2026-05-18" },
+      { "id": 4, "nickname": "毕业清书", "phone": "15012348876", "email": "biye_qingshu@qq.com", "role": "seller", "registeredAt": "2026-06-20" },
+      { "id": 5, "nickname": "夜航西飞", "phone": "18899887766", "email": "yehang_xifei@gmail.com", "role": "buyer", "registeredAt": "2026-07-15" },
+      { "id": 6, "nickname": "书页折角", "phone": "13655667788", "email": "shuye_zhejiao@163.com", "role": "buyer", "registeredAt": "2026-08-09" },
+      { "id": 7, "nickname": "旧书回收站", "phone": "15920871234", "email": "recycle_books@163.com", "role": "seller", "registeredAt": "2026-09-03" },
+      { "id": 8, "nickname": "管理员", "phone": "13900001111", "email": "admin@shijuan.com", "role": "admin", "registeredAt": "2026-01-01" }
+    ]
+  }
+}
