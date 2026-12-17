@@ -17,4 +17,21 @@ export default defineConfig({
       dts: 'src/components.d.ts',
     }),
   ],
+  // 后端 Spring Boot 跑在 8081（8080 被 Tomcat 9 的进销存项目占用）
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:8081',
+        changeOrigin: true,
+      },
+    },
+  },
+  preview: {
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:8081',
+        changeOrigin: true,
+      },
+    },
+  },
 })
