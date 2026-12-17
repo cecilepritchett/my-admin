@@ -6,6 +6,10 @@
     <title>拾卷 - 自渡</title>
     <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/shucss.css">
+    <style>
+        .detail-platform-price { margin: 8px 0 16px; font-size: 22px; font-weight: 700; color: #c0392b; }
+        .detail-platform-price small { font-size: 13px; font-weight: 400; color: #888; margin-left: 8px; }
+    </style>
 </head>
 <body>
     <!-- 顶部导航栏 -->
@@ -156,6 +160,7 @@
     <!-- 详情内容区域 -->
     <div class="detail-wrap">
         <h1 class="detail-title">自渡</h1>
+        <div class="detail-platform-price">平台价 <span id="detailPrice">¥--</span><small>数据来自后端接口</small></div>
         <div class="clearfix">
             <!-- 左侧：图书图片 -->
             <div class="detail-con clearfix">
@@ -593,5 +598,31 @@
     </script>
     <script src="config.js"></script>
     <script src="common.js"></script>
+    <script>
+        // 详情页从后端公开接口读取最新书名 / 作者 / 价格：shu.html?id=1
+        (function () {
+            var params = new URLSearchParams(window.location.search);
+            var id = params.get('id') || '1';
+            fetch('/api/public/books/' + encodeURIComponent(id))
+                .then(function (res) { return res.json(); })
+                .then(function (body) {
+                    if (!body || body.code !== 0 || !body.data) return;
+                    var book = body.data;
+                    document.title = '拾卷 - ' + book.title;
+                    var titleEl = document.querySelector('.detail-title');
+                    if (titleEl) titleEl.textContent = book.title;
+                    var authorEl = document.querySelector('.item.zuozhe .text-value a');
+                    if (authorEl) authorEl.textContent = book.author;
+                    var priceEl = document.getElementById('detailPrice');
+                    if (priceEl) priceEl.textContent = '¥' + Number(book.price).toFixed(2);
+                    var imgEl = document.getElementById('mainInmg');
+                    if (imgEl && book.cover) {
+                        imgEl.src = book.cover;
+                        imgEl.alt = book.title;
+                    }
+                })
+                .catch(function () { /* 接口不可用时保留静态兜底内容 */ });
+        })();
+    </script>
 </body>
 </html>
