@@ -1,10 +1,10 @@
 # 拾卷（shijuan）· 二手书交易平台
 
-一个仓库包含 **C 端商城 + B 端管理后台**；管理后台已接入独立的 Spring Boot 后端（`../shijuan-server`，端口 8081）：
+一个仓库包含 **C 端商城 + B 端管理后台**；管理后台已接入独立的 Spring Boot 后端（仓库：https://github.com/cecilepritchett/shijuan-server ，端口 8081）：
 
 - **C 端商城**（`/mall/index.html`）：原生 HTML / CSS / JS 多页静态站点，含首页轮播、好书推荐、图书详情、登录页，移动端响应式适配
 - **B 端管理后台**（`/login`）：Vue 3 + Vite + Element Plus 单页应用，登录、图书管理、用户管理
-- **后端服务**：Spring Boot 3 + MyBatis + MySQL + JWT，仓库 `D:\projects\shijuan-server`
+- **后端服务**：Spring Boot 3 + MyBatis + MySQL + JWT，仓库：https://github.com/cecilepritchett/shijuan-server
 
 ## 功能
 
@@ -32,20 +32,19 @@
 ## 技术栈
 
 Vue 3（`<script setup>`）· Vite · Vue Router · Element Plus · Axios · 原生 HTML / CSS / JS
-后端：Spring Boot 3.3 · MyBatis · MySQL 8 · JWT · BCrypt（详见 `D:\projects\shijuan-server\README.md`）
+后端：Spring Boot 3.3 · MyBatis · MySQL 8 · JWT · BCrypt（详见 https://github.com/cecilepritchett/shijuan-server ）
 
 ## 本地运行
 
 ### 1. 启动后端（8081）
 
 ```powershell
-# 首次需要导入数据库（MySQL 服务 MySQL84 已启动）
-& "D:\MySQL\MySQL Server 8.4\bin\mysql.exe" -uroot -p123456 --default-character-set=utf8mb4 -e "source D:/projects/shijuan-server/sql/shijuan_db.sql"
+git clone https://github.com/cecilepritchett/shijuan-server.git
+cd shijuan-server
 
-$env:JAVA_HOME = "C:\Program Files\Java\jdk-21.0.10"
-cd D:\projects\shijuan-server
+# 按后端 README 导入 sql/shijuan_db.sql，并在 src/main/resources/application.yml 中修改本机 MySQL 账号密码
+mvn clean package -DskipTests
 java -jar target\shijuan-server-1.0.0.jar
-# 或：D:\apache-maven-3.8.6\bin\mvn.cmd spring-boot:run
 ```
 
 > 为什么不占用 8080：本机 8080 被 Tomcat 9 的进销存项目占用。
