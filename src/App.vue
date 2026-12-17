@@ -1,12 +1,16 @@
 <script setup>
+import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { MALL_URL } from './config'
 
 const route = useRoute()
 const router = useRouter()
+const username = ref(localStorage.getItem('username') || '管理员')
 
 function logout() {
   localStorage.removeItem('token')
+  localStorage.removeItem('username')
+  username.value = '管理员'
   router.push('/login')
 }
 </script>
@@ -32,7 +36,7 @@ function logout() {
       <el-header class="header">
         <span class="page-title">{{ route.path === '/users' ? '用户管理' : '图书管理' }}</span>
         <span class="right">
-          <span class="user">管理员</span>
+          <span class="user">{{ username }}</span>
           <el-button link type="primary" @click="logout">退出</el-button>
         </span>
       </el-header>
